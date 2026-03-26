@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Card Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff4b4b;
+    }
+    .output {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f1f1f1;
+      border-radius: 8px;
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎉 Birthday Message Generator</h2>
+    <input type="text" id="name" placeholder="Enter name">
+    <input type="number" id="age" placeholder="Enter age">
+    <input type="text" id="hobby" placeholder="Enter hobby">
+    <button onclick="generateMessage()">Generate Message</button>
+    <div class="output" id="output"></div>
+  </div>
+
+  <script>
+    function generateMessage() {
+      const name = document.getElementById('name').value;
+      const age = document.getElementById('age').value;
+      const hobby = document.getElementById('hobby').value;
+
+      if (!name || !age || !hobby) {
+        document.getElementById('output').innerText = "Please fill all fields!";
+        return;
+      }
+
+      const jokes = [
+        `${name}, you're now ${age}! At this point, even your ${hobby} needs a warm-up session 😂`,
+        `Happy ${age}th Birthday ${name}! You're not old... you're just... well seasoned like your love for ${hobby} 😆`,
+        `${name}, turning ${age} means it's time to take ${hobby} seriously... or at least pretend to! 🎂`,
+        `${age} years old?! ${name}, even your ${hobby} is starting to feel older than you 😜`,
+        `Congrats ${name}! At ${age}, doing ${hobby} counts as exercise AND nostalgia 😂`
+      ];
+
+      const randomMessage = jokes[Math.floor(Math.random() * jokes.length)];
+      document.getElementById('output').innerText = randomMessage;
+    }
+  </script>
+</body>
+</html>
